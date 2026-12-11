@@ -147,9 +147,9 @@
             </p>
             <p data-i18n="about.p3">
               Il resto lo faccio fuori dall'orario di lavoro: modelli di deep learning per
-              la previsione del traffico aereo, un firmware ESP32 che misura la chimica
-              dell'acqua della piscina, un'app Android che comanda i relè. Mi
-              interessano i problemi concreti, quelli che finiscono in produzione.
+              la previsione del traffico aereo, una PCB in KiCad per la domotica BTicino
+              SCS con il relativo firmware ESP32. Mi interessano i problemi concreti,
+              quelli che finiscono in produzione.
             </p>
 
             <dl class="facts">
@@ -260,8 +260,7 @@
           <h2 data-i18n="projects.title">Progetti</h2>
           <p class="section-lead" data-i18n="projects.intro">
             Un modello di ricerca con benchmark aperto, il gestionale che regge
-            un'azienda, il progetto di tesi e un impianto che misura l'acqua di una
-            piscina.
+            un'azienda, il progetto di tesi e una PCB per la domotica BTicino SCS.
           </p>
         </div>
 
@@ -445,24 +444,28 @@
         <!-- IoT -->
         <article class="dossier">
           <header class="dossier-head">
-            <h3 data-i18n="projects.iot.title">Domotica: luci SCS, PCB e piscina</h3>
-            <p class="dossier-meta" data-i18n="projects.iot.meta">Progetto continuo. Codice su richiesta.</p>
+            <h3 data-i18n="projects.iot.title">Domotica: luci BTicino SCS</h3>
+            <p class="dossier-meta" data-i18n="projects.iot.meta">Progetto open hardware. PCB e firmware open source.</p>
           </header>
           <div class="dossier-body">
             <div class="dossier-text">
               <p data-i18n="projects.iot.p1">
-                Firmware ESP32 in C++ che comanda i relè dell'impianto e legge le sonde
-                della chimica dell'acqua: pH, cloro, acido cianurico e salinità, su un
-                ADC a 16 bit collegato via I2C.
+                Controllo le luci di un impianto BTicino/Legrand SCS (LivingLight,
+                LivingNow, Axolute, MyHOME) collegando un ESP32 direttamente al bus
+                a 2 fili, senza gateway: le luci compaiono in Home Assistant via MQTT
+                e in Alexa tramite un bridge Hue locale.
               </p>
               <p data-i18n="projects.iot.p2">
-                Un'app Android in Kotlin dialoga con il modulo via Bluetooth, e l'impianto
-                è integrato con Home Assistant per la gestione di tutti i giorni.
+                Ho progettato in KiCad la PCB SCS-FE1 v3 (56 × 32 mm, 36 componenti
+                SMD, Gerber/BOM/CPL pronti per JLCPCB): ponte raddrizzatore,
+                comparatore con soglia regolata da software e trasmettitore MOSFET.
               </p>
               <p data-i18n="projects.iot.p3">
-                Ho progettato in KiCad la PCB SCS-FE1 v3 (56 × 32 mm, 36 componenti SMD,
-                Gerber/BOM/CPL pronti per JLCPCB) che interfaccia l'ESP32 al bus BTicino SCS
-                delle luci, con scatola DIN stampabile in 3D.
+                Il firmware C++ (PlatformIO) espone REST e una CLI seriale, con
+                sniffer del bus; la scatola DIN è stampabile in 3D.
+              </p>
+              <p class="dossier-link-line">
+                <a class="repo-link" href="https://github.com/MarcoValleCS/scs-esp32" target="_blank" rel="noopener">github.com/MarcoValleCS/scs-esp32</a>
               </p>
             </div>
 
@@ -470,38 +473,40 @@
               <figcaption data-i18n="art.iot.caption">Schema di massima dell'impianto.</figcaption>
               <svg viewBox="0 0 720 250" role="img" aria-hidden="true">
                 <rect x="20" y="92" width="150" height="62" />
-                <text x="36" y="116" class="svg-label" data-i18n="art.iot.n0">Sonde</text>
-                <text x="36" y="134" class="svg-label dim sm" data-i18n="art.iot.n1">pH, cloro, salinità</text>
+                <text x="36" y="116" class="svg-label" data-i18n="art.iot.n0">Bus SCS</text>
+                <text x="36" y="134" class="svg-label dim sm" data-i18n="art.iot.n1">2 fili · ~27 V</text>
 
-                <rect x="230" y="101" width="120" height="44" />
-                <text x="246" y="119" class="svg-label">ADC 16 bit</text>
-                <text x="246" y="135" class="svg-label dim sm">via I2C</text>
+                <rect x="220" y="84" width="170" height="78" />
+                <text x="236" y="106" class="svg-label" data-i18n="art.iot.n2">SCS-FE1 v3</text>
+                <text x="236" y="124" class="svg-label dim sm" data-i18n="art.iot.n2b">comparatore + MOSFET</text>
+                <text x="236" y="140" class="svg-label dim sm" data-i18n="art.iot.n2c">PCB KiCad · 36 SMD</text>
 
-                <rect x="410" y="92" width="130" height="62" />
-                <text x="426" y="116" class="svg-label">ESP32</text>
-                <text x="426" y="134" class="svg-label dim sm">firmware C++</text>
+                <rect x="440" y="92" width="130" height="62" />
+                <text x="456" y="112" class="svg-label">ESP32</text>
+                <text x="456" y="128" class="svg-label dim sm">firmware C++</text>
+                <text x="456" y="144" class="svg-label dim sm">WiFi</text>
 
-                <rect x="584" y="16" width="124" height="50" />
-                <text x="598" y="36" class="svg-label" data-i18n="art.iot.n4">4 relè</text>
-                <text x="598" y="53" class="svg-label dim sm" data-i18n="art.iot.n4b">pompe e luci</text>
+                <rect x="594" y="16" width="118" height="50" />
+                <text x="606" y="36" class="svg-label sm" data-i18n="art.iot.n4">Home Assistant</text>
+                <text x="606" y="53" class="svg-label dim sm" data-i18n="art.iot.n4b">MQTT</text>
 
-                <rect x="584" y="92" width="124" height="62" />
-                <text x="598" y="110" class="svg-label" data-i18n="art.iot.n5">App Android</text>
-                <text x="598" y="126" class="svg-label dim sm">Kotlin</text>
-                <text x="598" y="142" class="svg-label dim sm">Bluetooth</text>
+                <rect x="594" y="92" width="118" height="62" />
+                <text x="606" y="112" class="svg-label" data-i18n="art.iot.n5">Alexa</text>
+                <text x="606" y="128" class="svg-label dim sm" data-i18n="art.iot.n5b">bridge Hue</text>
+                <text x="606" y="144" class="svg-label dim sm">LAN</text>
 
-                <rect x="584" y="184" width="124" height="50" />
-                <text x="598" y="214" class="svg-label sm">Home Assistant</text>
+                <rect x="594" y="184" width="118" height="50" />
+                <text x="606" y="204" class="svg-label sm" data-i18n="art.iot.n6">HTTP / seriale</text>
+                <text x="606" y="221" class="svg-label dim sm" data-i18n="art.iot.n6b">REST · CLI</text>
 
-                <line x1="170" y1="123" x2="228" y2="123" stroke="rgba(239,230,212,.4)" />
-                <line x1="350" y1="123" x2="408" y2="123" stroke="rgba(239,230,212,.4)" />
-                <path d="M540 123 H562 V41 H582" fill="none" stroke="rgba(239,230,212,.4)" />
-                <line x1="540" y1="123" x2="582" y2="123" stroke="rgba(239,230,212,.4)" />
-                <path d="M540 123 H562 V209 H582" fill="none" stroke="rgba(239,230,212,.4)" />
-                <text x="544" y="30" class="svg-label dim sm">GPIO</text>
+                <line x1="170" y1="123" x2="218" y2="123" stroke="rgba(239,230,212,.4)" />
+                <line x1="390" y1="123" x2="438" y2="123" stroke="rgba(239,230,212,.4)" />
+                <path d="M570 123 H582 V41 H592" fill="none" stroke="rgba(239,230,212,.4)" />
+                <line x1="570" y1="123" x2="592" y2="123" stroke="rgba(239,230,212,.4)" />
+                <path d="M570 123 H582 V209 H592" fill="none" stroke="rgba(239,230,212,.4)" />
                 <circle cx="170" cy="123" r="2.2" fill="#E9A13B" />
-                <circle cx="350" cy="123" r="2.2" fill="#E9A13B" />
-                <circle cx="540" cy="123" r="2.2" fill="#E9A13B" />
+                <circle cx="390" cy="123" r="2.2" fill="#E9A13B" />
+                <circle cx="570" cy="123" r="2.2" fill="#E9A13B" />
               </svg>
             </figure>
           </div>
