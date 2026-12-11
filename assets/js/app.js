@@ -95,7 +95,7 @@
       "skills.r3.area": "DevOps",
       "skills.r3.list": "Docker e Docker Compose, Gunicorn, Caddy, Linux, Git, GitHub Actions",
       "skills.r4.area": "Embedded e mobile",
-      "skills.r4.list": "ESP32 e Arduino (C/C++), I2C, ADC a 16 bit, Bluetooth, Kotlin, Android, Gradle",
+      "skills.r4.list": "ESP32 e Arduino (C/C++), I2C, ADC a 16 bit, Bluetooth, Kotlin, Android, Gradle, KiCad",
       "skills.r5.area": "Gestionale e integrazione",
       "skills.r5.list": "Odoo (ERP/CRM), XML FatturaPA nel formato FPR12, PEC, server MCP",
       "skills.r6.area": "Geodesia e codifica",
@@ -139,12 +139,14 @@
       "projects.flight.k3": "Errore medio",
       "projects.flight.k3b": "baseline 833 m",
       "projects.flight.k4": "vs FlightBERT",
-      "projects.iot.title": "Domotica e monitoraggio piscina",
+      "projects.iot.title": "Domotica: luci SCS, PCB e piscina",
       "projects.iot.meta": "Progetto continuo. Codice su richiesta.",
       "projects.iot.p1":
         "Firmware ESP32 in C++ che comanda i relè dell'impianto e legge le sonde della chimica dell'acqua: pH, cloro, acido cianurico e salinità, su un ADC a 16 bit collegato via I2C.",
       "projects.iot.p2":
         "Un'app Android in Kotlin dialoga con il modulo via Bluetooth, e l'impianto è integrato con Home Assistant per la gestione di tutti i giorni.",
+      "projects.iot.p3":
+        "Ho progettato in KiCad la PCB SCS-FE1 v3 (56 × 32 mm, 36 componenti SMD, Gerber/BOM/CPL pronti per JLCPCB) che interfaccia l'ESP32 al bus BTicino SCS delle luci, con scatola DIN stampabile in 3D.",
       "art.erp.caption": "Fattura elettronica, XML FatturaPA (FPR12)",
       "art.erp.stamp": "trasmessa allo SDI",
       "art.iot.caption": "Schema di massima dell'impianto.",
@@ -254,7 +256,7 @@
       "skills.r3.area": "DevOps",
       "skills.r3.list": "Docker and Docker Compose, Gunicorn, Caddy, Linux, Git, GitHub Actions",
       "skills.r4.area": "Embedded and mobile",
-      "skills.r4.list": "ESP32 and Arduino (C/C++), I2C, 16-bit ADC, Bluetooth, Kotlin, Android, Gradle",
+      "skills.r4.list": "ESP32 and Arduino (C/C++), I2C, 16-bit ADC, Bluetooth, Kotlin, Android, Gradle, KiCad",
       "skills.r5.area": "Business systems and integration",
       "skills.r5.list": "Odoo (ERP/CRM), FatturaPA XML, FPR12 format, PEC, MCP server",
       "skills.r6.area": "Geodesy and encoding",
@@ -298,12 +300,14 @@
       "projects.flight.k3": "Average error",
       "projects.flight.k3b": "baseline 833 m",
       "projects.flight.k4": "vs FlightBERT",
-      "projects.iot.title": "Home automation and pool monitoring",
+      "projects.iot.title": "Home automation: SCS lights, PCB and pool",
       "projects.iot.meta": "Ongoing project. Code available on request.",
       "projects.iot.p1":
         "ESP32 firmware in C++ that drives the plant relays and reads the water chemistry probes: pH, chlorine, cyanuric acid and salinity, on a 16-bit ADC over I2C.",
       "projects.iot.p2":
         "A Kotlin Android app talks to the module over Bluetooth, and the plant is integrated with Home Assistant for everyday use.",
+      "projects.iot.p3":
+        "I designed the SCS-FE1 v3 PCB in KiCad (56 × 32 mm, 36 SMD parts, Gerber/BOM/CPL ready for JLCPCB) interfacing the ESP32 with the BTicino SCS lighting bus, with a printable 3D DIN enclosure.",
       "art.erp.caption": "E-invoice, FatturaPA XML (FPR12)",
       "art.erp.stamp": "sent to SDI",
       "art.iot.caption": "A rough schematic of the plant.",
