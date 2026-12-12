@@ -305,6 +305,7 @@ button {
   margin-top: 12px;
   max-width: 48ch;
   color: var(--mute);
+  text-wrap: pretty;
 }
 
 .hero-actions {
@@ -402,6 +403,7 @@ button {
 .about-text p {
   margin-bottom: 16px;
   max-width: 62ch;
+  text-wrap: pretty;
 }
 .about-text p:first-child {
   color: var(--paper);
